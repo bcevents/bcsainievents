@@ -1,375 +1,866 @@
+```html
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
+  <!-- Viewport settings ensure proper scaling on mobile, tablet, and Chrome desktop -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>B.C. Saini Events (बी.सी. सैनी इवेंट्स) | Khawarawji, Dausa</title>
+  <title>B.C. Saini Events (बी.सी. सैनी इवेंट्स) | Event Planner — Khawarawji, Dausa</title>
+
+  <!-- Tailwind CSS CDN for responsive layout utilities -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display for headings & Inter for legible body text -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome CDN for crisp icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
   <style>
+    /* =====================================================================
+       THEME CUSTOMIZATION VARIABLES (ROYAL BLACK & GOLD)
+       Edit colors or fonts here to customize the appearance across the site.
+    ===================================================================== */
     :root {
-      --bg-main: #0a0a0a;
-      --bg-card: #141414;
-      --bg-card-alt: #1c1a15;
-      --gold: #d4af37;
-      --gold-light: #f0d378;
-      --text-main: #f5f5f5;
-      --text-muted: #b3b3b3;
+      --color-bg: #0a0a0a;             /* Deep Royal Black Background */
+      --color-surface: #141414;        /* Dark Card Surface */
+      --color-surface-alt: #1c1a15;    /* Warm Charcoal Accent Surface */
+      --color-gold: #d4af37;           /* Primary Royal Gold */
+      --color-gold-light: #f3cf65;     /* Bright Gold Highlight */
+      --color-gold-dark: #a67c00;      /* Deep Antique Gold */
+      --color-text: #f8f5ec;           /* Crisp Warm Off-White Text */
+      --color-text-muted: #b8b09c;     /* Muted Gold-Grey Text */
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
     }
-    html { scroll-behavior: smooth; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font-body);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      overflow-x: hidden;
     }
-    h1, h2, h3, .font-royal {
-      font-family: 'Playfair Display', serif;
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: var(--font-heading);
     }
-    .gold-text {
-      color: var(--gold);
+
+    /* Metallic Gold Text Gradient */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-gold) 50%, var(--color-gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
-    .gold-border {
-      border-color: rgba(212, 175, 55, 0.35);
-    }
-    .gold-btn {
-      background: linear-gradient(135deg, #d4af37, #b8911e);
+
+    .text-gold { color: var(--color-gold); }
+    .text-gold-light { color: var(--color-gold-light); }
+    .border-gold { border-color: rgba(212, 175, 55, 0.32); }
+
+    /* Primary Gold CTA Button */
+    .btn-gold {
+      background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold), var(--color-gold-dark));
       color: #0a0a0a;
-      font-weight: 600;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-    .gold-btn:hover {
+    .btn-gold:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.28);
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.36);
+      filter: brightness(1.06);
     }
-    .card-dark {
-      background-color: var(--bg-card);
-      border: 1px solid rgba(212, 175, 55, 0.2);
+
+    /* Secondary Outlined Gold Button */
+    .btn-gold-outline {
+      border: 1.5px solid var(--color-gold);
+      color: var(--color-gold-light);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
-    .filter-btn.active {
-      background-color: #d4af37;
+    .btn-gold-outline:hover {
+      background-color: var(--color-gold);
       color: #0a0a0a;
-      font-weight: 600;
+      transform: translateY(-2px);
+    }
+
+    /* Service Card Hover Elevation */
+    .service-card {
+      background-color: var(--color-surface);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--color-gold-light);
+      box-shadow: 0 16px 36px rgba(212, 175, 55, 0.15);
+    }
+
+    /* Smooth Gallery Zoom on Hover */
+    .gallery-item img {
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    /* Active Gallery Category Pill */
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+      color: #0a0a0a;
+      border-color: var(--color-gold);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
+    }
+
+    /* Subtle Royal Gold Ambient Glow */
+    .royal-glow {
+      background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 60%);
     }
   </style>
 </head>
-<body>
+<body class="antialiased selection:bg-[#d4af37] selection:text-black">
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-black/90 backdrop-blur border-b gold-border">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-      <a href="#home" class="flex flex-col">
-        <span class="font-royal text-xl sm:text-2xl font-bold gold-text tracking-wide">B.C. Saini Events</span>
-        <span class="text-xs text-neutral-400">बी.सी. सैनी इवेंट्स • खवरावजी, दौसा</span>
-      </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm text-neutral-200">
-        <a href="#home" class="hover:text-[#d4af37]">होम</a>
-        <a href="#services" class="hover:text-[#d4af37]">सेवाएं</a>
-        <a href="#gallery" class="hover:text-[#d4af37]">गैलरी</a>
-        <a href="#about" class="hover:text-[#d4af37]">हमारे बारे में</a>
-        <a href="#contact" class="hover:text-[#d4af37]">संपर्क करें</a>
-      </nav>
-      <a href="https://wa.me/919782812538?text=नमस्ते%20B.C.%20Saini%20Events%2C%20मुझे%20इवेंट%20बुकिंग%20की%20जानकारी%20चाहिए।" target="_blank" class="gold-btn px-4 py-2 rounded-lg text-xs sm:text-sm inline-flex items-center gap-2">
-        <i class="fab fa-whatsapp text-base"></i> WhatsApp बुकिंग
-      </a>
+  <!-- =====================================================================
+       1. RESPONSIVE TOP NAVIGATION BAR
+  ===================================================================== -->
+  <header id="navbar" class="sticky top-0 z-50 w-full bg-[#0a0a0a]/95 backdrop-blur-md border-b border-gold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo & Name -->
+        <a href="#home" class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-gradient-to-br from-[#2a2314] to-[#0e0c08] flex items-center justify-center text-gold border border-[#d4af37]/70 shadow-lg shadow-[#d4af37]/10">
+            <i class="fa-solid fa-crown text-lg"></i>
+          </div>
+          <div>
+            <span class="font-heading text-lg sm:text-xl font-bold tracking-wide text-gold-gradient block leading-none">
+              B.C. Saini Events
+            </span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-[0.16em] text-[#b8b09c] font-medium block mt-1">
+              Event Planner • खवरावजी, दौसा
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#e6dfd1]">
+          <a href="#home" class="hover:text-gold-light transition-colors">Home</a>
+          <a href="#services" class="hover:text-gold-light transition-colors">Services</a>
+          <a href="#gallery" class="hover:text-gold-light transition-colors">Gallery</a>
+          <a href="#about" class="hover:text-gold-light transition-colors">About</a>
+          <a href="#contact" class="hover:text-gold-light transition-colors">Contact</a>
+          <a href="#contact" class="btn-gold px-5 py-2.5 rounded-full text-sm shadow-lg">
+            Book Now
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Navigation Menu" class="md:hidden p-2.5 rounded-lg text-gold-light hover:bg-white/5 focus:outline-none">
+          <i id="menuIcon" class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-[#12110e] border-t border-gold px-4 pt-3 pb-5 shadow-2xl">
+      <div class="flex flex-col space-y-2 text-base font-medium text-[#e6dfd1]">
+        <a href="#home" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-gold-light">Home</a>
+        <a href="#services" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-gold-light">Services</a>
+        <a href="#gallery" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-gold-light">Gallery</a>
+        <a href="#about" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-gold-light">About</a>
+        <a href="#contact" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-gold-light">Contact</a>
+        <a href="#contact" class="mobile-link btn-gold text-center py-3 rounded-full mt-2 shadow-lg">
+          Book Now
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="home" class="relative py-16 sm:py-24 px-4 sm:px-6 border-b gold-border overflow-hidden">
-    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 items-center">
-      <div>
-        <p class="uppercase tracking-[0.2em] text-xs gold-text mb-3">Khawarawji, Dausa, Rajasthan (303506)</p>
-        <h1 class="font-royal text-3xl sm:text-5xl font-bold leading-tight mb-5">
-          हर खास पल को बनाएं <span class="gold-text">शानदार और यादगार</span>
-        </h1>
-        <p class="text-neutral-300 text-base sm:text-lg leading-relaxed mb-7">
-          <strong>B.C. Saini Events (बी.सी. सैनी इवेंट्स)</strong> शादी-विवाह, रिसेप्शन, जन्मदिन और हर तरह के पारिवारिक व सामाजिक आयोजनों के लिए टेंट डेकोरेशन, फूलों की सजावट, लाइटिंग और स्टेज सेटअप की भरोसेमंद सेवा देता है।
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <a href="#booking" class="gold-btn px-6 py-3 rounded-lg text-sm">अभी बुकिंग करें</a>
-          <a href="#gallery" class="px-6 py-3 rounded-lg text-sm border border-[#d4af37]/60 text-[#f0d378] hover:bg-[#d4af37]/10">गैलरी देखें</a>
-        </div>
-        <div class="mt-8 pt-6 border-t border-neutral-800 flex flex-wrap gap-6 text-sm text-neutral-300">
-          <span><i class="fas fa-phone gold-text mr-2"></i>9929510937</span>
-          <span><i class="fas fa-phone gold-text mr-2"></i>9782812538</span>
-          <span><i class="fas fa-location-dot gold-text mr-2"></i>खवरावजी, दौसा 303506</span>
-        </div>
+  <!-- =====================================================================
+       2. HERO BANNER SECTION
+  ===================================================================== -->
+  <section id="home" class="relative min-h-[84vh] sm:min-h-[88vh] flex items-center justify-center overflow-hidden bg-[#0a0a0a] royal-glow">
+    <!-- Background Image with Fallback -->
+    <img
+      src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1800&q=80"
+      onerror="this.onerror=null;this.src='https://placehold.co/1800x1000/0a0a0a/d4af37?text=B.C.+Saini+Events';"
+      alt="Royal wedding stage and festive gold lighting by B.C. Saini Events"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-25"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/85 via-[#0a0a0a]/70 to-[#0a0a0a]"></div>
+
+    <!-- Ambient Gold Glow Circles -->
+    <div class="absolute top-1/4 -left-24 w-72 h-72 rounded-full bg-[#d4af37]/15 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-1/4 -right-24 w-80 h-80 rounded-full bg-[#f3cf65]/10 blur-3xl pointer-events-none"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center py-16">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1c1a15]/90 border border-[#d4af37]/40 text-gold-light text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] mb-5">
+        <i class="fa-solid fa-crown text-gold"></i>
+        <span>Event Planner</span>
       </div>
 
-      <div class="rounded-2xl overflow-hidden border gold-border shadow-2xl bg-[#141414]">
-        <!-- HERO PHOTO: Niche src="..." ke quotes ke beech apni photo ka raw link daalein -->
-        <img
-          src="https://github.com/YOUR_GITHUB_USERNAME/bcsainievents/raw/main/YOUR_HERO_PHOTO.jpeg"
-          alt="B.C. Saini Events Stage and Decor"
-          class="w-full h-80 sm:h-[420px] object-cover"
-        />
-      </div>
-    </div>
-  </section>
+      <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-tight">
+        <span class="text-gold-gradient block">B.C. Saini Events</span>
+      </h1>
+      <p class="mt-2 text-lg sm:text-2xl font-heading text-[#e6dfd1]/90 tracking-wide">
+        बी.सी. सैनी इवेंट्स
+      </p>
 
-  <!-- Services Section -->
-  <section id="services" class="py-16 sm:py-20 px-4 sm:px-6 border-b gold-border">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <p class="text-xs uppercase tracking-[0.2em] gold-text mb-2">हमारी सेवाएं</p>
-        <h2 class="font-royal text-3xl sm:text-4xl font-bold mb-3">संपूर्ण इवेंट डेकोरेशन समाधान</h2>
-        <p class="text-neutral-400 text-sm sm:text-base">छोटे पारिवारिक समारोह से लेकर बड़े शाही विवाह आयोजनों तक, हर व्यवस्था पूरी मेहनत और सफाई से।</p>
+      <!-- Tagline -->
+      <p class="mt-4 text-xl sm:text-2xl italic font-heading text-gold-light">
+        “Make Every Occasion Memorable”
+      </p>
+
+      <!-- Address Summary -->
+      <div class="mt-4 inline-flex items-center gap-2 text-sm sm:text-base text-[#b8b09c]">
+        <i class="fa-solid fa-location-dot text-gold"></i>
+        <span>Khawarawji, Dausa, Rajasthan 303506</span>
       </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="card-dark rounded-xl p-6">
-          <div class="w-11 h-11 rounded-lg bg-[#d4af37]/15 flex items-center justify-center gold-text mb-4 text-lg">
-            <i class="fas fa-campground"></i>
-          </div>
-          <h3 class="font-royal text-xl font-semibold mb-2 gold-text">Tent Setup & Decor</h3>
-          <p class="text-neutral-300 text-sm leading-relaxed">मजबूत, हवादार और आकर्षक टेंट, शामियाना और बैठने की बेहतरीन व्यवस्था।</p>
-        </div>
-
-        <div class="card-dark rounded-xl p-6">
-          <div class="w-11 h-11 rounded-lg bg-[#d4af37]/15 flex items-center justify-center gold-text mb-4 text-lg">
-            <i class="fas fa-spa"></i>
-          </div>
-          <h3 class="font-royal text-xl font-semibold mb-2 gold-text">Flowers Decoration</h3>
-          <p class="text-neutral-300 text-sm leading-relaxed">ताज़े और सजावटी फूलों से प्रवेश द्वार, मंडप, गैलरी और स्टेज की सुंदर सजावट।</p>
-        </div>
-
-        <div class="card-dark rounded-xl p-6">
-          <div class="w-11 h-11 rounded-lg bg-[#d4af37]/15 flex items-center justify-center gold-text mb-4 text-lg">
-            <i class="fas fa-lightbulb"></i>
-          </div>
-          <h3 class="font-royal text-xl font-semibold mb-2 gold-text">Lighting Arrangement</h3>
-          <p class="text-neutral-300 text-sm leading-relaxed">वॉर्म लाइट्स, झालर, फोकस लाइट्स और रात के कार्यक्रमों के लिए शानदार रोशनी।</p>
-        </div>
-
-        <div class="card-dark rounded-xl p-6">
-          <div class="w-11 h-11 rounded-lg bg-[#d4af37]/15 flex items-center justify-center gold-text mb-4 text-lg">
-            <i class="fas fa-crown"></i>
-          </div>
-          <h3 class="font-royal text-xl font-semibold mb-2 gold-text">Stage Setup</h3>
-          <p class="text-neutral-300 text-sm leading-relaxed">वर-वधू जयमाला स्टेज, सोफा/बैकड्रॉप और फोटो के लिए आकर्षक स्टेज डिज़ाइन।</p>
-        </div>
-
-        <div class="card-dark rounded-xl p-6">
-          <div class="w-11 h-11 rounded-lg bg-[#d4af37]/15 flex items-center justify-center gold-text mb-4 text-lg">
-            <i class="fas fa-rings-wedding"></i>
-          </div>
-          <h3 class="font-royal text-xl font-semibold mb-2 gold-text">Wedding & Events</h3>
-          <p class="text-neutral-300 text-sm leading-relaxed">शादी, सगाई, हल्दी-मेहंदी, रिसेप्शन और धार्मिक व सामाजिक आयोजनों की पूरी तैयारी।</p>
-        </div>
-
-        <div class="card-dark rounded-xl p-6">
-          <div class="w-11 h-11 rounded-lg bg-[#d4af37]/15 flex items-center justify-center gold-text mb-4 text-lg">
-            <i class="fas fa-champagne-glasses"></i>
-          </div>
-          <h3 class="font-royal text-xl font-semibold mb-2 gold-text">Party & Functions</h3>
-          <p class="text-neutral-300 text-sm leading-relaxed">जन्मदिन, सालगिरह और अन्य खास मौकों के लिए साफ-सुथरा और बजट-अनुकूल सेटअप।</p>
-        </div>
+      <!-- Primary & Secondary CTA Buttons -->
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#contact" class="btn-gold w-full sm:w-auto px-8 py-3.5 rounded-full text-base flex items-center justify-center gap-2.5 shadow-xl">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>Book Your Event</span>
+        </a>
+        <a href="tel:+919782812538" class="btn-gold-outline w-full sm:w-auto px-8 py-3.5 rounded-full text-base flex items-center justify-center gap-2.5 font-semibold">
+          <i class="fa-solid fa-phone"></i>
+          <span>Call Now</span>
+        </a>
       </div>
-    </div>
-  </section>
 
-  <!-- Filterable Gallery -->
-  <section id="gallery" class="py-16 sm:py-20 px-4 sm:px-6 border-b gold-border">
-    <div class="max-w-7xl mx-auto">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <!-- Highlights Row -->
+      <div class="mt-14 pt-8 border-t border-[#d4af37]/25 grid grid-cols-3 gap-4 max-w-xl mx-auto">
         <div>
-          <p class="text-xs uppercase tracking-[0.2em] gold-text mb-2">हमारा काम</p>
-          <h2 class="font-royal text-3xl sm:text-4xl font-bold">इवेंट गैलरी</h2>
+          <p class="text-2xl sm:text-3xl font-bold font-heading text-gold-gradient">200+</p>
+          <p class="text-xs sm:text-sm text-[#b8b09c] mt-1">Events Crafted</p>
         </div>
-
-        <div class="flex flex-wrap gap-2" id="gallery-filters">
-          <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs sm:text-sm border gold-border">सभी</button>
-          <button type="button" data-filter="stage" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm border gold-border text-neutral-200">Stage</button>
-          <button type="button" data-filter="tent" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm border gold-border text-neutral-200">Tent & Gate</button>
-          <button type="button" data-filter="lighting" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm border gold-border text-neutral-200">Lighting</button>
+        <div>
+          <p class="text-2xl sm:text-3xl font-bold font-heading text-gold-gradient">6</p>
+          <p class="text-xs sm:text-sm text-[#b8b09c] mt-1">Core Services</p>
+        </div>
+        <div>
+          <p class="text-2xl sm:text-3xl font-bold font-heading text-gold-gradient">100%</p>
+          <p class="text-xs sm:text-sm text-[#b8b09c] mt-1">Royal Quality</p>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Niche har gallery-item ke andar src="..." mein apni photo ka raw link daalein -->
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
-        <div class="gallery-item card-dark rounded-xl overflow-hidden group cursor-pointer" data-category="stage" onclick="openLightbox(this.querySelector('img').src, 'शाही स्टेज डेकोरेशन')">
-          <img src="https://github.com/YOUR_GITHUB_USERNAME/bcsainievents/raw/main/PHOTO_1.jpeg" alt="शाही स्टेज डेकोरेशन" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300" />
-          <div class="p-4 flex items-center justify-between">
-            <span class="text-sm font-medium">शाही स्टेज डेकोरेशन</span>
-            <span class="text-xs gold-text">Stage</span>
+  <!-- =====================================================================
+       3. SERVICES SECTION (6 CARDS)
+  ===================================================================== -->
+  <section id="services" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+      <span class="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-gold">Our Expertise • हमारी सेवाएं</span>
+      <h2 class="mt-2 text-3xl sm:text-4xl md:text-5xl font-bold text-gold-gradient">Our Luxury Services</h2>
+      <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-[#d4af37] to-transparent mx-auto mt-4"></div>
+      <p class="mt-4 text-[#b8b09c] text-sm sm:text-base">
+        Complete wedding, party, and event arrangements crafted with royal elegance in Khawarawji, Dausa, Rajasthan 303506.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+      <!-- 1. Tent & Decor -->
+      <article class="service-card rounded-2xl p-6 sm:p-7 flex flex-col">
+        <div class="w-14 h-14 rounded-full bg-[#1c1a15] border border-[#d4af37]/50 flex items-center justify-center text-gold-light text-2xl mb-5 shadow-md">
+          <i class="fa-solid fa-tent"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gold-light mb-2.5">Tent &amp; Decor</h3>
+        <p class="text-[#b8b09c] text-sm leading-relaxed flex-grow">
+          Grand royal pandals, waterproof canopies, draped ceilings, carpets, entrance gates, and elegant theme-based tent decoration.
+        </p>
+        <div class="mt-5 pt-4 border-t border-white/10 text-xs text-gold font-medium flex items-center gap-2">
+          <i class="fa-solid fa-check"></i> टेंट व भव्य पंडाल सज्जा
+        </div>
+      </article>
+
+      <!-- 2. Flowers Decoration -->
+      <article class="service-card rounded-2xl p-6 sm:p-7 flex flex-col">
+        <div class="w-14 h-14 rounded-full bg-[#1c1a15] border border-[#d4af37]/50 flex items-center justify-center text-gold-light text-2xl mb-5 shadow-md">
+          <i class="fa-solid fa-fan"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gold-light mb-2.5">Flowers Decoration</h3>
+        <p class="text-[#b8b09c] text-sm leading-relaxed flex-grow">
+          Fresh marigold, rose, and exotic floral arrangements for mandaps, varmala gates, walkways, cars, and photo backdrops.
+        </p>
+        <div class="mt-5 pt-4 border-t border-white/10 text-xs text-gold font-medium flex items-center gap-2">
+          <i class="fa-solid fa-check"></i> ताज़े फूलों की आकर्षक सजावट
+        </div>
+      </article>
+
+      <!-- 3. Lighting -->
+      <article class="service-card rounded-2xl p-6 sm:p-7 flex flex-col">
+        <div class="w-14 h-14 rounded-full bg-[#1c1a15] border border-[#d4af37]/50 flex items-center justify-center text-gold-light text-2xl mb-5 shadow-md">
+          <i class="fa-solid fa-lightbulb"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gold-light mb-2.5">Lighting</h3>
+        <p class="text-[#b8b09c] text-sm leading-relaxed flex-grow">
+          Warm fairy light curtains, chandeliers, LED uplighting, architectural building lighting, and glowing stage focus effects.
+        </p>
+        <div class="mt-5 pt-4 border-t border-white/10 text-xs text-gold font-medium flex items-center gap-2">
+          <i class="fa-solid fa-check"></i> आकर्षक झूमर व लाइटिंग व्यवस्था
+        </div>
+      </article>
+
+      <!-- 4. Stage Setup -->
+      <article class="service-card rounded-2xl p-6 sm:p-7 flex flex-col">
+        <div class="w-14 h-14 rounded-full bg-[#1c1a15] border border-[#d4af37]/50 flex items-center justify-center text-gold-light text-2xl mb-5 shadow-md">
+          <i class="fa-solid fa-archway"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gold-light mb-2.5">Stage Setup</h3>
+        <p class="text-[#b8b09c] text-sm leading-relaxed flex-grow">
+          Designer bridal &amp; reception stages, custom LED archways, royal sofa seating, and sturdy elevated platforms built for stunning photos.
+        </p>
+        <div class="mt-5 pt-4 border-t border-white/10 text-xs text-gold font-medium flex items-center gap-2">
+          <i class="fa-solid fa-check"></i> शाही स्टेज व सोफा सेटअप
+        </div>
+      </article>
+
+      <!-- 5. Wedding & Events -->
+      <article class="service-card rounded-2xl p-6 sm:p-7 flex flex-col">
+        <div class="w-14 h-14 rounded-full bg-[#1c1a15] border border-[#d4af37]/50 flex items-center justify-center text-gold-light text-2xl mb-5 shadow-md">
+          <i class="fa-solid fa-ring"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gold-light mb-2.5">Wedding &amp; Events</h3>
+        <p class="text-[#b8b09c] text-sm leading-relaxed flex-grow">
+          Complete wedding planning from Haldi, Mehendi, and Sangeet to Varmala, Reception, and full on-site coordination.
+        </p>
+        <div class="mt-5 pt-4 border-t border-white/10 text-xs text-gold font-medium flex items-center gap-2">
+          <i class="fa-solid fa-check"></i> संपूर्ण शादी व इवेंट मैनेजमेंट
+        </div>
+      </article>
+
+      <!-- 6. Party & Functions -->
+      <article class="service-card rounded-2xl p-6 sm:p-7 flex flex-col">
+        <div class="w-14 h-14 rounded-full bg-[#1c1a15] border border-[#d4af37]/50 flex items-center justify-center text-gold-light text-2xl mb-5 shadow-md">
+          <i class="fa-solid fa-chair"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gold-light mb-2.5">Party &amp; Functions</h3>
+        <p class="text-[#b8b09c] text-sm leading-relaxed flex-grow">
+          Seating, banquet chairs, dining stalls, birthdays, anniversaries, religious functions, and family gatherings managed seamlessly.
+        </p>
+        <div class="mt-5 pt-4 border-t border-white/10 text-xs text-gold font-medium flex items-center gap-2">
+          <i class="fa-solid fa-check"></i> पार्टी, सीटिंग व धार्मिक आयोजन
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. FILTERABLE GALLERY SECTION WITH LIGHTBOX MODAL
+  ===================================================================== -->
+  <section id="gallery" class="py-16 sm:py-24 bg-[#11100d] border-y border-gold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-gold">Our Showcase</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl md:text-5xl font-bold text-gold-gradient">Event Gallery</h2>
+        <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-[#d4af37] to-transparent mx-auto mt-4"></div>
+        <p class="mt-4 text-[#b8b09c] text-sm sm:text-base">
+          Filter by category and tap or click any photo to open the zoom lightbox preview.
+        </p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div id="galleryFilters" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10">
+        <button type="button" data-filter="all" class="filter-btn active px-5 py-2 rounded-full text-sm font-semibold border border-[#d4af37]/40 bg-[#1c1a15] text-[#f8f5ec] transition-all">
+          All
+        </button>
+        <button type="button" data-filter="tent" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold border border-[#d4af37]/40 bg-[#1c1a15] text-[#f8f5ec] hover:border-gold-light transition-all">
+          Tent &amp; Decor
+        </button>
+        <button type="button" data-filter="flowers" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold border border-[#d4af37]/40 bg-[#1c1a15] text-[#f8f5ec] hover:border-gold-light transition-all">
+          Flowers
+        </button>
+        <button type="button" data-filter="lighting" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold border border-[#d4af37]/40 bg-[#1c1a15] text-[#f8f5ec] hover:border-gold-light transition-all">
+          Lighting
+        </button>
+        <button type="button" data-filter="stage" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold border border-[#d4af37]/40 bg-[#1c1a15] text-[#f8f5ec] hover:border-gold-light transition-all">
+          Stage
+        </button>
+        <button type="button" data-filter="weddings" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold border border-[#d4af37]/40 bg-[#1c1a15] text-[#f8f5ec] hover:border-gold-light transition-all">
+          Weddings
+        </button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <div class="gallery-item group relative overflow-hidden rounded-2xl border border-[#d4af37]/25 cursor-pointer bg-[#1c1a15] aspect-[4/3]" data-category="tent" data-title="Royal Tent & Pandal Decor">
+          <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/900x675/141414/d4af37?text=Tent+%26+Decor';" alt="Royal Tent & Pandal Decor" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-gold font-semibold">Tent &amp; Decor</span>
+              <h4 class="text-lg font-bold font-heading text-white">Royal Tent &amp; Pandal Decor</h4>
+            </div>
           </div>
         </div>
 
-        <div class="gallery-item card-dark rounded-xl overflow-hidden group cursor-pointer" data-category="tent" onclick="openLightbox(this.querySelector('img').src, 'प्रवेश द्वार व फूल सजावट')">
-          <img src="https://github.com/YOUR_GITHUB_USERNAME/bcsainievents/raw/main/PHOTO_2.jpeg" alt="प्रवेश द्वार व फूल सजावट" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300" />
-          <div class="p-4 flex items-center justify-between">
-            <span class="text-sm font-medium">प्रवेश द्वार व फूल सजावट</span>
-            <span class="text-xs gold-text">Tent & Gate</span>
+        <div class="gallery-item group relative overflow-hidden rounded-2xl border border-[#d4af37]/25 cursor-pointer bg-[#1c1a15] aspect-[4/3]" data-category="flowers" data-title="Fresh Floral Arch & Mandap">
+          <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/900x675/141414/d4af37?text=Flowers+Decoration';" alt="Fresh Floral Arch & Mandap" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-gold font-semibold">Flowers</span>
+              <h4 class="text-lg font-bold font-heading text-white">Fresh Floral Arch &amp; Mandap</h4>
+            </div>
           </div>
         </div>
 
-        <div class="gallery-item card-dark rounded-xl overflow-hidden group cursor-pointer" data-category="lighting" onclick="openLightbox(this.querySelector('img').src, 'आकर्षक लाइटिंग सेटअप')">
-          <img src="https://github.com/YOUR_GITHUB_USERNAME/bcsainievents/raw/main/PHOTO_3.jpeg" alt="आकर्षक लाइटिंग सेटअप" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300" />
-          <div class="p-4 flex items-center justify-between">
-            <span class="text-sm font-medium">आकर्षक लाइटिंग सेटअप</span>
-            <span class="text-xs gold-text">Lighting</span>
+        <div class="gallery-item group relative overflow-hidden rounded-2xl border border-[#d4af37]/25 cursor-pointer bg-[#1c1a15] aspect-[4/3]" data-category="lighting" data-title="Golden Fairy Light Canopy">
+          <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/900x675/141414/d4af37?text=Lighting';" alt="Golden Fairy Light Canopy" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-gold font-semibold">Lighting</span>
+              <h4 class="text-lg font-bold font-heading text-white">Golden Fairy Light Canopy</h4>
+            </div>
           </div>
         </div>
 
-        <div class="gallery-item card-dark rounded-xl overflow-hidden group cursor-pointer" data-category="stage" onclick="openLightbox(this.querySelector('img').src, 'फ्लोरल स्टेज व सोफा')">
-          <img src="https://github.com/YOUR_GITHUB_USERNAME/bcsainievents/raw/main/PHOTO_4.jpeg" alt="फ्लोरल स्टेज व सोफा" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300" />
-          <div class="p-4 flex items-center justify-between">
-            <span class="text-sm font-medium">फ्लोरल स्टेज व सोफा</span>
-            <span class="text-xs gold-text">Stage</span>
+        <div class="gallery-item group relative overflow-hidden rounded-2xl border border-[#d4af37]/25 cursor-pointer bg-[#1c1a15] aspect-[4/3]" data-category="stage" data-title="Designer Reception Stage Setup">
+          <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/900x675/141414/d4af37?text=Stage+Setup';" alt="Designer Reception Stage Setup" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-gold font-semibold">Stage</span>
+              <h4 class="text-lg font-bold font-heading text-white">Designer Reception Stage Setup</h4>
+            </div>
           </div>
         </div>
 
-        <div class="gallery-item card-dark rounded-xl overflow-hidden group cursor-pointer" data-category="tent" onclick="openLightbox(this.querySelector('img').src, 'रंगीन शामियाना व टेंट')">
-          <img src="https://github.com/YOUR_GITHUB_USERNAME/bcsainievents/raw/main/PHOTO_5.jpeg" alt="रंगीन शामियाना व टेंट" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300" />
-          <div class="p-4 flex items-center justify-between">
-            <span class="text-sm font-medium">रंगीन शामियाना व टेंट</span>
-            <span class="text-xs gold-text">Tent & Gate</span>
+        <div class="gallery-item group relative overflow-hidden rounded-2xl border border-[#d4af37]/25 cursor-pointer bg-[#1c1a15] aspect-[4/3]" data-category="weddings" data-title="Grand Wedding Celebration">
+          <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/900x675/141414/d4af37?text=Wedding+%26+Events';" alt="Grand Wedding Celebration" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-gold font-semibold">Weddings</span>
+              <h4 class="text-lg font-bold font-heading text-white">Grand Wedding Celebration</h4>
+            </div>
           </div>
         </div>
 
-        <div class="gallery-item card-dark rounded-xl overflow-hidden group cursor-pointer" data-category="lighting" onclick="openLightbox(this.querySelector('img').src, 'वॉर्म लाइट व गैलरी')">
-          <img src="https://github.com/YOUR_GITHUB_USERNAME/bcsainievents/raw/main/PHOTO_6.jpeg" alt="वॉर्म लाइट व गैलरी" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300" />
-          <div class="p-4 flex items-center justify-between">
-            <span class="text-sm font-medium">वॉर्म लाइट व गैलरी</span>
-            <span class="text-xs gold-text">Lighting</span>
+        <div class="gallery-item group relative overflow-hidden rounded-2xl border border-[#d4af37]/25 cursor-pointer bg-[#1c1a15] aspect-[4/3]" data-category="lighting" data-title="Royal Chandelier & Warm Glow">
+          <img src="https://images.unsplash.com/photo-1478146059778-26028b07395a?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/900x675/141414/d4af37?text=Chandelier+Lighting';" alt="Royal Chandelier & Warm Glow" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-gold font-semibold">Lighting</span>
+              <h4 class="text-lg font-bold font-heading text-white">Royal Chandelier &amp; Warm Glow</h4>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- About & Booking -->
-  <section id="about" class="py-16 sm:py-20 px-4 sm:px-6 border-b gold-border">
-    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10">
-      <div class="card-dark rounded-2xl p-6 sm:p-8">
-        <p class="text-xs uppercase tracking-[0.2em] gold-text mb-2">हमारे बारे में</p>
-        <h2 class="font-royal text-2xl sm:text-3xl font-bold mb-4">B.C. Saini Events — खवरावजी, दौसा</h2>
-        <p class="text-neutral-300 text-sm sm:text-base leading-relaxed mb-4">
-          हम <strong>खवरावजी, जिला दौसा, राजस्थान (पिन 303506)</strong> और आसपास के क्षेत्रों में शादी, विवाह, रिसेप्शन, जन्मदिन और अन्य समारोहों के लिए टेंट, फूल, लाइट और स्टेज की सेवाएं प्रदान करते हैं।
-        </p>
-        <p class="text-neutral-400 text-sm leading-relaxed mb-6">
-          समय पर काम पूरा करना, साफ-सफाई और परिवार की तरह सहयोग हमारी प्राथमिकता है।
-        </p>
-        <div class="flex flex-wrap gap-4 text-sm">
-          <a href="https://youtube.com/@sainisahabkhawa" target="_blank" class="px-4 py-2 rounded-lg border gold-border text-neutral-200 hover:border-[#d4af37] inline-flex items-center gap-2">
-            <i class="fab fa-youtube text-red-500"></i> YouTube (@sainisahabkhawa)
-          </a>
-          <a href="https://instagram.com/mohitsarswal9782" target="_blank" class="px-4 py-2 rounded-lg border gold-border text-neutral-200 hover:border-[#d4af37] inline-flex items-center gap-2">
-            <i class="fab fa-instagram text-pink-400"></i> Instagram (@mohitsarswal9782)
-          </a>
+  <!-- =====================================================================
+       5. ABOUT SECTION
+  ===================================================================== -->
+  <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <!-- Left Feature Image -->
+      <div class="relative">
+        <div class="rounded-3xl overflow-hidden shadow-2xl border border-[#d4af37]/40">
+          <img
+            src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1000&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/1000x750/141414/d4af37?text=B.C.+Saini+Events';"
+            alt="B.C. Saini Events celebration setup"
+            class="w-full h-[320px] sm:h-[420px] object-cover"
+          />
+        </div>
+        <div class="absolute -bottom-5 right-4 sm:right-8 bg-[#141414] px-6 py-4 rounded-2xl shadow-2xl border border-[#d4af37]/60">
+          <p class="text-xl font-bold font-heading text-gold-gradient leading-none">Khawarawji</p>
+          <p class="text-xs uppercase tracking-widest text-[#b8b09c] mt-1">Dausa, Rajasthan 303506</p>
         </div>
       </div>
 
-      <div id="booking" class="card-dark rounded-2xl p-6 sm:p-8">
-        <p class="text-xs uppercase tracking-[0.2em] gold-text mb-2">त्वरित पूछताछ</p>
-        <h2 class="font-royal text-2xl sm:text-3xl font-bold mb-4">WhatsApp पर बुकिंग भेजें</h2>
-        <form id="bookingForm" class="space-y-4">
-          <div>
-            <label class="block text-xs text-neutral-400 mb-1">आपका नाम</label>
-            <input type="text" id="clientName" required placeholder="अपना नाम लिखें" class="w-full px-4 py-2.5 rounded-lg bg-black/60 border gold-border text-sm text-white focus:outline-none focus:border-[#d4af37]" />
+      <!-- Right Story & Highlights -->
+      <div class="mt-6 lg:mt-0">
+        <span class="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-gold">About Us • हमारे बारे में</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-gold-gradient leading-tight">
+          B.C. Saini Events — Khawarawji, Dausa
+        </h2>
+        <div class="w-16 h-0.5 bg-[#d4af37] mt-4 mb-6"></div>
+
+        <p class="text-[#e6dfd1]/90 leading-relaxed mb-4">
+          <strong>B.C. Saini Events (बी.सी. सैनी इवेंट्स)</strong> — <strong>Khawarawji, Dausa, Rajasthan 303506 (खवरावजी, दौसा, राजस्थान 303506)</strong> में शादी, रिसेप्शन, पार्टियों और पारिवारिक व धार्मिक आयोजनों के लिए आपका भरोसेमंद इवेंट ऑर्गेनाइज़र है।
+        </p>
+        <p class="text-[#b8b09c] leading-relaxed mb-8">
+          Guided by <em class="text-gold-light">“Make Every Occasion Memorable”</em>, our team handles tent and pandal setups, fresh flower decorations, lighting, stage setups, and full event coordination so you can enjoy every moment with ease.
+        </p>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-5">
+          <div class="bg-[#141414] rounded-2xl p-4 text-center border border-[#d4af37]/25">
+            <p class="text-2xl sm:text-3xl font-bold font-heading text-gold-gradient">200+</p>
+            <p class="text-xs sm:text-sm text-[#b8b09c] mt-1 font-medium">Happy Events</p>
           </div>
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs text-neutral-400 mb-1">मोबाइल नंबर</label>
-              <input type="tel" id="clientPhone" required placeholder="10 अंकों का नंबर" class="w-full px-4 py-2.5 rounded-lg bg-black/60 border gold-border text-sm text-white focus:outline-none focus:border-[#d4af37]" />
-            </div>
-            <div>
-              <label class="block text-xs text-neutral-400 mb-1">इवेंट की तारीख</label>
-              <input type="date" id="eventDate" class="w-full px-4 py-2.5 rounded-lg bg-black/60 border gold-border text-sm text-white focus:outline-none focus:border-[#d4af37]" />
-            </div>
+          <div class="bg-[#141414] rounded-2xl p-4 text-center border border-[#d4af37]/25">
+            <p class="text-2xl sm:text-3xl font-bold font-heading text-gold-gradient">100%</p>
+            <p class="text-xs sm:text-sm text-[#b8b09c] mt-1 font-medium">On-Time Setup</p>
           </div>
-          <div>
-            <label class="block text-xs text-neutral-400 mb-1">सेवा / संदेश</label>
-            <textarea id="eventMsg" rows="3" placeholder="जैसे: शादी के लिए टेंट, स्टेज और लाइटिंग..." class="w-full px-4 py-2.5 rounded-lg bg-black/60 border gold-border text-sm text-white focus:outline-none focus:border-[#d4af37]"></textarea>
+          <div class="bg-[#141414] rounded-2xl p-4 text-center border border-[#d4af37]/25">
+            <p class="text-2xl sm:text-3xl font-bold font-heading text-gold-gradient">24/7</p>
+            <p class="text-xs sm:text-sm text-[#b8b09c] mt-1 font-medium">Team Support</p>
           </div>
-          <button type="submit" class="gold-btn w-full py-3 rounded-lg text-sm">
-            WhatsApp पर विवरण भेजें
-          </button>
-        </form>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Contact & Footer -->
-  <footer id="contact" class="py-12 px-4 sm:px-6 bg-black">
-    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 text-sm text-neutral-300">
-      <div>
-        <h3 class="font-royal text-xl gold-text font-bold mb-2">B.C. Saini Events</h3>
-        <p class="text-neutral-400">बी.सी. सैनी इवेंट्स</p>
-        <p class="mt-2">खवरावजी, दौसा, राजस्थान — 303506</p>
+  <!-- =====================================================================
+       6. CONTACT DETAILS, SOCIAL LINKS & INTERACTIVE BOOKING FORM
+  ===================================================================== -->
+  <section id="contact" class="py-16 sm:py-24 bg-[#11100d] border-t border-gold relative overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#d4af37]/10 blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-gold">Contact &amp; Booking</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl md:text-5xl font-bold text-gold-gradient">Book Your Celebration</h2>
+        <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-[#d4af37] to-transparent mx-auto mt-4"></div>
+        <p class="mt-4 text-[#b8b09c] text-sm sm:text-base">
+          Call directly, chat on WhatsApp, visit our social pages, or submit your event inquiry below.
+        </p>
       </div>
-      <div>
-        <h4 class="font-semibold text-white mb-2">संपर्क नंबर</h4>
-        <p><a href="tel:9929510937" class="hover:text-[#d4af37]">9929510937</a></p>
-        <p class="mt-1"><a href="tel:9782812538" class="hover:text-[#d4af37]">9782812538</a> (WhatsApp उपलब्ध)</p>
-      </div>
-      <div>
-        <h4 class="font-semibold text-white mb-2">सोशल मीडिया</h4>
-        <p><a href="https://youtube.com/@sainisahabkhawa" target="_blank" class="hover:text-[#d4af37]">YouTube: @sainisahabkhawa</a></p>
-        <p class="mt-1"><a href="https://instagram.com/mohitsarswal9782" target="_blank" class="hover:text-[#d4af37]">Instagram: @mohitsarswal9782</a></p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10 items-start">
+        <!-- Left Column: Contact Details, WhatsApp & Social Links -->
+        <div class="lg:col-span-2 bg-[#141414] rounded-3xl p-6 sm:p-8 border border-[#d4af37]/35 space-y-6 shadow-2xl">
+          <h3 class="text-2xl font-bold font-heading text-gold-light">Direct Contact</h3>
+
+          <div class="space-y-5">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-[#1c1a15] border border-[#d4af37]/40 text-gold flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-crown"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-[#b8b09c] font-semibold">Brand Name</p>
+                <p class="text-base font-semibold text-white mt-0.5">B.C. Saini Events (बी.सी. सैनी इवेंट्स)</p>
+              </div>
+            </div>
+
+            <!-- Click-to-Call Phone Numbers -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-[#1c1a15] border border-[#d4af37]/40 text-gold flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-[#b8b09c] font-semibold">Phone Numbers (Click to Call)</p>
+                <div class="flex flex-col space-y-1.5 mt-1">
+                  <a href="tel:+919929510937" class="text-lg font-bold text-gold-light hover:underline">
+                    9929510937
+                  </a>
+                  <a href="tel:+919782812538" class="text-lg font-bold text-gold-light hover:underline">
+                    9782812538
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Full Address -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-[#1c1a15] border border-[#d4af37]/40 text-gold flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-[#b8b09c] font-semibold">Address</p>
+                <p class="text-base font-medium text-white mt-0.5">Khawarawji, Dausa, Rajasthan 303506</p>
+                <p class="text-xs text-[#b8b09c] mt-0.5">खवरावजी, दौसा, राजस्थान 303506</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- WhatsApp Integration (+919782812538) -->
+          <div class="pt-5 border-t border-white/10">
+            <a
+              href="https://wa.me/919782812538?text=Hello%20B.C.%20Saini%20Events%2C%20I%20would%20like%20to%20inquire%20about%20an%20event."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3.5 px-4 rounded-xl transition-colors shadow-lg"
+            >
+              <i class="fa-brands fa-whatsapp text-xl"></i>
+              <span>Chat on WhatsApp (+91 9782812538)</span>
+            </a>
+          </div>
+
+          <!-- YouTube & Instagram Links -->
+          <div class="pt-5 border-t border-white/10">
+            <p class="text-xs uppercase tracking-wider text-gold font-semibold mb-3">
+              Follow Us • सोशल मीडिया
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a
+                href="https://youtube.com/@sainisahabkhawa?si=JUpsvpzs2Vb6tKyj"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-center gap-2.5 bg-[#1c1a15] hover:bg-red-600 border border-[#d4af37]/40 hover:border-red-500 text-gold-light hover:text-white font-semibold py-3 px-4 rounded-xl transition-colors text-sm"
+              >
+                <i class="fa-brands fa-youtube text-lg"></i>
+                <span>YouTube</span>
+              </a>
+              <a
+                href="https://www.instagram.com/mohitsarswal9782?utm_source=qr&fqnt=Nmh3d3B1NG95bGxs"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-center gap-2.5 bg-[#1c1a15] hover:bg-pink-600 border border-[#d4af37]/40 hover:border-pink-500 text-gold-light hover:text-white font-semibold py-3 px-4 rounded-xl transition-colors text-sm"
+              >
+                <i class="fa-brands fa-instagram text-lg"></i>
+                <span>Instagram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Booking / Inquiry Form -->
+        <div class="lg:col-span-3 bg-[#141414] rounded-3xl p-6 sm:p-8 border border-[#d4af37]/35 shadow-2xl">
+          <h3 class="text-2xl font-bold font-heading text-gold-light mb-6">Send an Inquiry</h3>
+
+          <form id="inquiryForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="fullName" class="block text-xs font-semibold uppercase tracking-wider text-[#b8b09c] mb-1.5">Your Name *</label>
+                <input id="fullName" type="text" required placeholder="e.g., Rahul Saini" class="w-full px-4 py-3 rounded-xl bg-[#0a0a0a] border border-[#d4af37]/30 text-white placeholder-[#6b6557] focus:outline-none focus:ring-2 focus:ring-[#d4af37] text-sm" />
+              </div>
+              <div>
+                <label for="phone" class="block text-xs font-semibold uppercase tracking-wider text-[#b8b09c] mb-1.5">Phone Number *</label>
+                <input id="phone" type="tel" required placeholder="+91 98XXXXXXXX" class="w-full px-4 py-3 rounded-xl bg-[#0a0a0a] border border-[#d4af37]/30 text-white placeholder-[#6b6557] focus:outline-none focus:ring-2 focus:ring-[#d4af37] text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="eventType" class="block text-xs font-semibold uppercase tracking-wider text-[#b8b09c] mb-1.5">Event Type *</label>
+                <select id="eventType" required class="w-full px-4 py-3 rounded-xl bg-[#0a0a0a] border border-[#d4af37]/30 text-white focus:outline-none focus:ring-2 focus:ring-[#d4af37] text-sm">
+                  <option value="">Select Event Type</option>
+                  <option value="Tent & Decor">Tent &amp; Decor</option>
+                  <option value="Flowers Decoration">Flowers Decoration</option>
+                  <option value="Lighting">Lighting</option>
+                  <option value="Stage Setup">Stage Setup</option>
+                  <option value="Wedding & Events">Wedding &amp; Events</option>
+                  <option value="Party & Functions">Party &amp; Functions</option>
+                </select>
+              </div>
+              <div>
+                <label for="eventDate" class="block text-xs font-semibold uppercase tracking-wider text-[#b8b09c] mb-1.5">Event Date</label>
+                <input id="eventDate" type="date" class="w-full px-4 py-3 rounded-xl bg-[#0a0a0a] border border-[#d4af37]/30 text-white focus:outline-none focus:ring-2 focus:ring-[#d4af37] text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-[#b8b09c] mb-1.5">Event Details / Requirements</label>
+              <textarea id="message" rows="4" placeholder="Tell us about your venue, expected guests, tent, flowers, lighting, or stage needs..." class="w-full px-4 py-3 rounded-xl bg-[#0a0a0a] border border-[#d4af37]/30 text-white placeholder-[#6b6557] focus:outline-none focus:ring-2 focus:ring-[#d4af37] text-sm resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="btn-gold w-full py-3.5 rounded-xl text-base flex items-center justify-center gap-2 shadow-lg">
+              <i class="fa-regular fa-paper-plane"></i>
+              <span>Submit Inquiry</span>
+            </button>
+          </form>
+
+          <!-- Confirmation Message Banner -->
+          <div id="formFeedback" role="status" aria-live="polite" class="hidden mt-5 p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 text-sm flex items-start gap-3">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-lg mt-0.5"></i>
+            <div>
+              <p class="font-bold">Thank you! Your inquiry has been confirmed.</p>
+              <p id="formSummaryText" class="text-xs mt-1 text-emerald-300/90">B.C. Saini Events (Khawarawji, Dausa, Rajasthan 303506) will contact you shortly.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-neutral-900 text-center text-xs text-neutral-500">
-      © B.C. Saini Events (बी.सी. सैनी इवेंट्स) • Khawarawji, Dausa, Rajasthan 303506
+  </section>
+
+  <!-- =====================================================================
+       7. FOOTER SECTION
+  ===================================================================== -->
+  <footer class="bg-[#070707] text-[#b8b09c] py-10 px-4 sm:px-6 lg:px-8 border-t border-gold">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <span class="font-heading text-2xl font-bold text-gold-gradient tracking-tight">B.C. Saini Events</span>
+        <p class="text-xs italic text-gold-light/90 mt-1">“Make Every Occasion Memorable”</p>
+        <p class="text-xs mt-1">
+          Khawarawji, Dausa, Rajasthan 303506 •
+          <a href="tel:+919929510937" class="text-gold-light hover:underline">9929510937</a> |
+          <a href="tel:+919782812538" class="text-gold-light hover:underline">9782812538</a>
+        </p>
+      </div>
+
+      <nav class="flex flex-wrap items-center justify-center gap-6 text-sm text-[#e6dfd1]">
+        <a href="#home" class="hover:text-gold-light transition-colors">Home</a>
+        <a href="#services" class="hover:text-gold-light transition-colors">Services</a>
+        <a href="#gallery" class="hover:text-gold-light transition-colors">Gallery</a>
+        <a href="#about" class="hover:text-gold-light transition-colors">About</a>
+        <a href="#contact" class="hover:text-gold-light transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a
+          href="https://youtube.com/@sainisahabkhawa?si=JUpsvpzs2Vb6tKyj"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="YouTube - @sainisahabkhawa"
+          title="YouTube (@sainisahabkhawa)"
+          class="w-10 h-10 rounded-full bg-[#1c1a15] border border-[#d4af37]/40 text-gold-light hover:bg-red-600 hover:border-red-500 hover:text-white flex items-center justify-center text-lg transition-colors"
+        >
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+        <a
+          href="https://www.instagram.com/mohitsarswal9782?utm_source=qr&fqnt=Nmh3d3B1NG95bGxs"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram - @mohitsarswal9782"
+          title="Instagram (@mohitsarswal9782)"
+          class="w-10 h-10 rounded-full bg-[#1c1a15] border border-[#d4af37]/40 text-gold-light hover:bg-pink-600 hover:border-pink-500 hover:text-white flex items-center justify-center text-lg transition-colors"
+        >
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+      </div>
+
+      <div class="text-xs text-[#8f8877] text-center md:text-right">
+        &copy; <span id="currentYear"></span> B.C. Saini Events. All rights reserved.
+      </div>
     </div>
   </footer>
 
-  <!-- Lightbox Modal -->
-  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/90 items-center justify-center p-4" onclick="closeLightbox()">
-    <div class="max-w-3xl w-full" onclick="event.stopPropagation()">
-      <div class="flex justify-between items-center mb-3 text-sm">
-        <span id="lightbox-caption" class="gold-text font-medium"></span>
-        <button type="button" onclick="closeLightbox()" class="text-neutral-300 hover:text-white text-xl">&times;</button>
-      </div>
-      <img id="lightbox-img" src="" alt="" class="w-full max-h-[80vh] object-contain rounded-xl border gold-border" />
+  <!-- Floating WhatsApp Button (+919782812538) -->
+  <a
+    href="https://wa.me/919782812538?text=Hello%20B.C.%20Saini%20Events%2C%20I%20want%20to%20book%20an%20event."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp (+91 9782812538)"
+    class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-2xl flex items-center justify-center text-2xl transition-transform hover:scale-110 border-2 border-[#d4af37]/60"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Click-to-Zoom Lightbox Modal -->
+  <div id="lightboxModal" role="dialog" aria-modal="true" aria-label="Gallery Image Preview" class="hidden fixed inset-0 z-[60] bg-black/92 backdrop-blur-sm flex items-center justify-center p-4">
+    <button id="closeLightbox" type="button" aria-label="Close Preview" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-[#d4af37] hover:text-black text-white flex items-center justify-center text-xl transition-colors">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="max-w-4xl w-full text-center">
+      <img id="lightboxImg" src="" alt="Enlarged event photo" class="max-h-[78vh] mx-auto rounded-2xl border border-[#d4af37]/40 shadow-2xl object-contain" />
+      <p id="lightboxCaption" class="mt-4 text-gold-light font-heading text-xl"></p>
     </div>
   </div>
 
+  <!-- =====================================================================
+       CLIENT-SIDE JAVASCRIPT (NO SERVER REQUIRED)
+  ===================================================================== -->
   <script>
-    // Gallery filter
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const galleryItems = document.querySelectorAll('.gallery-item');
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        // Set current year dynamically
+        const yearEl = document.getElementById('currentYear');
+        if (yearEl) {
+          yearEl.textContent = new Date().getFullYear();
+        }
 
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        galleryItems.forEach(item => {
-          item.style.display = (filter === 'all' || item.dataset.category === filter) ? '' : 'none';
+        // Mobile navigation drawer toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        if (mobileMenuBtn && mobileMenu && menuIcon) {
+          mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            menuIcon.className = isHidden ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+          });
+
+          mobileLinks.forEach((link) => {
+            link.addEventListener('click', () => {
+              mobileMenu.classList.add('hidden');
+              menuIcon.className = 'fa-solid fa-bars text-xl';
+            });
+          });
+        }
+
+        // Gallery category filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const selectedFilter = btn.getAttribute('data-filter');
+
+            filterBtns.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            galleryItems.forEach((item) => {
+              const category = item.getAttribute('data-category');
+              if (selectedFilter === 'all' || category === selectedFilter) {
+                item.classList.remove('hidden');
+              } else {
+                item.classList.add('hidden');
+              }
+            });
+          });
         });
-      });
-    });
 
-    // Lightbox
-    function openLightbox(src, caption) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox-caption').textContent = caption;
-      const lb = document.getElementById('lightbox');
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
-    }
+        // Gallery lightbox zoom modal
+        const lightboxModal = document.getElementById('lightboxModal');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const closeLightbox = document.getElementById('closeLightbox');
 
-    function closeLightbox() {
-      const lb = document.getElementById('lightbox');
-      lb.classList.add('hidden');
-      lb.classList.remove('flex');
-    }
+        galleryItems.forEach((item) => {
+          item.addEventListener('click', () => {
+            const img = item.querySelector('img');
+            const title = item.getAttribute('data-title') || '';
+            if (img && lightboxModal && lightboxImg) {
+              lightboxImg.src = img.src;
+              lightboxImg.alt = title || 'Enlarged event photo';
+              if (lightboxCaption) lightboxCaption.textContent = title;
+              lightboxModal.classList.remove('hidden');
+              document.body.style.overflow = 'hidden';
+            }
+          });
+        });
 
-    // WhatsApp Booking Form
-    document.getElementById('bookingForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const name = document.getElementById('clientName').value.trim();
-      const phone = document.getElementById('clientPhone').value.trim();
-      const date = document.getElementById('eventDate').value;
-      const msg = document.getElementById('eventMsg').value.trim();
+        const hideLightbox = () => {
+          if (lightboxModal) {
+            lightboxModal.classList.add('hidden');
+            document.body.style.overflow = '';
+          }
+        };
 
-      const text = `नमस्ते B.C. Saini Events,%0Aनाम: ${encodeURIComponent(name)}%0Aमोबाइल: ${encodeURIComponent(phone)}%0Aतारीख: ${encodeURIComponent(date || 'तय नहीं')}%0Aविवरण: ${encodeURIComponent(msg)}`;
-      window.open(`https://wa.me/919782812538?text=${text}`, '_blank');
+        if (closeLightbox) closeLightbox.addEventListener('click', hideLightbox);
+        if (lightboxModal) {
+          lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) hideLightbox();
+          });
+        }
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') hideLightbox();
+        });
+
+        // Inquiry form submission & confirmation message
+        const inquiryForm = document.getElementById('inquiryForm');
+        const formFeedback = document.getElementById('formFeedback');
+        const formSummaryText = document.getElementById('formSummaryText');
+
+        if (inquiryForm && formFeedback) {
+          inquiryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameVal = document.getElementById('fullName')?.value.trim() || 'Guest';
+            const eventVal = document.getElementById('eventType')?.value || 'Event';
+            const dateVal = document.getElementById('eventDate')?.value;
+
+            if (formSummaryText) {
+              const datePart = dateVal ? ` on ${dateVal}` : '';
+              formSummaryText.textContent = `Thank you, ${nameVal} — your ${eventVal} inquiry${datePart} is noted for B.C. Saini Events (Khawarawji, Dausa, Rajasthan 303506).`;
+            }
+
+            formFeedback.classList.remove('hidden');
+            inquiryForm.reset();
+            formFeedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+        }
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
     });
   </script>
 </body>
 </html>
+```
